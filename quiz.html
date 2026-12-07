@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>四六级排雷行动 · 15题避坑测试</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:#e8e6df;
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse 900px 500px at 20% -10%, rgba(245,180,0,.14), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 90% 110%, rgba(220,60,50,.12), transparent 60%),
+      repeating-linear-gradient(45deg, rgba(255,255,255,.015) 0 2px, transparent 2px 14px),
+      #14161c;
+    display:flex; justify-content:center; padding:28px 16px 60px;
+  }
+  .wrap { width:100%; max-width:680px; }
+  /* ---- 顶部 ---- */
+  header { display:flex; align-items:center; gap:10px; margin-bottom:22px; }
+  .mine-dot { width:14px; height:14px; border-radius:50%; background:#f5b400; position:relative; flex-shrink:0; }
+  .mine-dot::after { content:""; position:absolute; inset:4px; border-radius:50%; background:#14161c; }
+  header .t1 { font-size:15px; font-weight:600; letter-spacing:2px; color:#f5b400; }
+  header .t2 { font-size:12px; color:#8a8878; margin-left:auto; letter-spacing:1px; }
+  /* ---- 卡片 ---- */
+  .card {
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.09);
+    border-radius:14px; padding:26px 24px;
+  }
+  /* ---- 封面 ---- */
+  .hero { text-align:center; padding:38px 24px; }
+  .hero .flag { font-size:13px; letter-spacing:4px; color:#f5b400; margin-bottom:14px; }
+  .hero h1 { font-size:34px; font-weight:700; letter-spacing:2px; margin-bottom:6px; }
+  .hero h1 .danger { color:#f5b400; }
+  .hero .sub { font-size:14px; color:#a5a294; line-height:1.8; max-width:420px; margin:14px auto 24px; }
+  .hero .meta { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:28px; }
+  .tag { font-size:12px; padding:4px 12px; border-radius:999px; border:1px solid rgba(245,180,0,.4); color:#e0c46a; }
+  .tag.dim { border-color:rgba(255,255,255,.15); color:#8a8878; }
+  /* ---- 按钮 ---- */
+  button { font-family:inherit; cursor:pointer; }
+  .btn-main {
+    display:inline-block; background:#f5b400; color:#14161c;
+    font-size:16px; font-weight:700; letter-spacing:2px;
+    border:none; border-radius:10px; padding:14px 44px;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .btn-main:hover { transform:translateY(-2px); box-shadow:0 6px 22px rgba(245,180,0,.35); }
+  .btn-ghost {
+    background:transparent; color:#e8e6df; border:1px solid rgba(255,255,255,.25);
+    border-radius:10px; padding:12px 30px; font-size:15px;
+  }
+  .btn-ghost:hover { border-color:#f5b400; color:#f5b400; }
+  /* ---- 题目区 ---- */
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .chip { font-size:12px; padding:3px 11px; border-radius:999px; border:1px solid rgba(255,255,255,.15); color:#a5a294; }
+  .chip.cat { border-color:rgba(245,180,0,.5); color:#f5b400; }
+  .chip.lv6 { border-color:rgba(224,80,70,.6); color:#ef8b7f; }
+  .bar { height:5px; border-radius:3px; background:rgba(255,255,255,.08); overflow:hidden; margin-bottom:20px; }
+  .bar i { display:block; height:100%; background:linear-gradient(90deg,#f5b400,#f5820a); transition:width .3s; }
+  .qtext { font-size:17px; font-weight:600; line-height:1.65; margin-bottom:20px; }
+  .opt {
+    display:block; width:100%; text-align:left; margin:9px 0;
+    padding:13px 16px; font-size:14.5px; line-height:1.55;
+    background:rgba(255,255,255,.04); color:#e8e6df;
+    border:1px solid rgba(255,255,255,.12); border-radius:10px;
+    transition:border-color .15s, background .15s;
+  }
+  .opt:hover:not(:disabled) { border-color:rgba(245,180,0,.6); background:rgba(245,180,0,.06); }
+  .opt:disabled { cursor:default; opacity:.9; }
+  .opt .key { color:#8a8878; margin-right:8px; font-weight:600; }
+  .opt.right { border-color:#4caf7d; background:rgba(76,175,125,.12); }
+  .opt.right .key { color:#4caf7d; }
+  .opt.wrong { border-color:#e05046; background:rgba(224,80,70,.12); }
+  .opt.wrong .key { color:#e05046; }
+  /* ---- 解析 ---- */
+  .tip {
+    margin-top:18px; padding:14px 16px; font-size:13.5px; line-height:1.7;
+    border-radius:0 10px 10px 0; border-left:3px solid #f5b400;
+    background:rgba(245,180,0,.08); color:#d8d4c4;
+  }
+  .tip b { color:#f5b400; }
+  .next-row { margin-top:18px; text-align:right; }
+  .btn-next { background:#f5b400; color:#14161c; border:none; border-radius:9px; padding:11px 26px; font-size:14.5px; font-weight:700; }
+  /* ---- 结算 ---- */
+  .result { text-align:center; padding:40px 24px; }
+  .result .mine-count { font-size:13px; color:#a5a294; letter-spacing:2px; margin-bottom:10px; }
+  .result .score { font-size:52px; font-weight:700; }
+  .result .score small { font-size:20px; color:#8a8878; font-weight:400; }
+  .result .tier { font-size:19px; font-weight:700; margin:10px 0 14px; letter-spacing:2px; }
+  .result .quote { font-size:14px; color:#a5a294; line-height:1.8; max-width:430px; margin:0 auto 22px; }
+  .share {
+    display:inline-block; font-size:13.5px; color:#e0c46a;
+    border:1px dashed rgba(245,180,0,.45); border-radius:10px;
+    padding:12px 18px; margin-bottom:26px; line-height:1.6;
+  }
+  .btn-row { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+  .footer-note { text-align:center; font-size:12px; color:#6b6a5e; margin-top:26px; letter-spacing:1px; }
+  @media (max-width:480px){ .hero h1{font-size:27px} .card{padding:20px 16px} .qtext{font-size:15.5px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="mine-dot"></span>
+    <span class="t1">CET 排雷行动</span>
+    <span class="t2">大学英语四六级避坑测试</span>
+  </header>
+  <div id="app"></div>
+  <p class="footer-note">题库 30 题 · 每局随机抽 15 题 · 选项随机打乱 · 刷新页面换一套卷</p>
+</div>
+
+<script>
+var BANK = [
+ {c:"听力",lv:4,q:"长对话里女士说：“The apartment is big and cheap, but the location is terrible.” 问她对这套房子的总体态度，哪个选项是坑？",o:["房子很大很便宜","她很满意这套房子","位置糟糕，她不满意","她觉得房租太贵"],a:1,t:"坑点：转折词 but 之前的内容都是烟雾弹。听力答案九成藏在 but / however / actually 后面，“又大又便宜”就是引你上钩的。"},
+ {c:"听力",lv:4,q:"听力长对话里，哪个做法最容易踩雷？",o:["听到什么词就选含这个词的选项","先看选项预测问题","注意转折词和语气变化","没听清就先标记，凭上下文猜"],a:0,t:"坑点：原词重现的选项往往是干扰项——出题人专挑“原词+偷换含义”设雷。正确选项常常是原句的同义改写。"},
+ {c:"听力",lv:4,q:"新闻听力（News Report）的主旨题，最该抓住的是哪句？",o:["新闻最后一句总结","首句导语","中间的引语部分","随便听，反正会重播"],a:1,t:"坑点：新闻听力不重播！首句导语几乎必考主旨，第一题的答案大概率就在开头两句话里。走神三秒，全题报废。"},
+ {c:"听力",lv:6,q:"讲座听力（Lecture）里说话人说 “I used to skip breakfast”，意思是他现在？",o:["现在不吃早餐","现在吃早餐","以前吃早餐","不知道，信息不足"],a:1,t:"坑点：used to do = 过去常常做（现在不做了），是六级听力最爱考的时态陷阱。听到它脑子里要自动换算成“现在相反”。"},
+ {c:"听力",lv:4,q:"听力填空（听写单词）里最常见的技术性丢分是？",o:["单词不会写","拼写对但单复数、大小写、时态没跟上","语速太快跟不上","耳机没电"],a:1,t:"坑点：会拼 ≠ 得分。填空题按原文名词单复数、动词时态给分，tests 写成 test、-ing 漏掉，整格归零。"},
+ {c:"阅读",lv:4,q:"仔细阅读的选项里出现哪种词，最值得怀疑？",o:["some、may、often 等留有余地的词","all、never、must、only 等绝对词","原文出现过的词","代词 it / they"],a:1,t:"坑点：含绝对词的选项 90% 是雷——原文说 “usually” 选项改成 “always” 就直接变错。留余地的表述反而更可能是正确答案。"},
+ {c:"阅读",lv:4,q:"段落信息匹配题（长篇阅读）最高效的做法是？",o:["先通读全文再做题","先用题干里的数字、专有名词等关键词定位","按段落顺序逐段找","凭印象猜"],a:1,t:"坑点：全文通读时间根本不够。数字、人名、地名、大写词是最好定位的“路标”，先用它们锁定段落再精读对比。"},
+ {c:"阅读",lv:6,q:"仔细阅读里“张冠李戴”型错误选项长什么样？",o:["把 A 人物的观点安到 B 头上","用了原文没有的生僻词","和原文完全一样的话","比原文长"],a:0,t:"坑点：六级干扰项最爱“成分都是真的，但归属是错的”——观点、时间、对象张冠李戴。核对时一定问“这是谁说的/发生在谁身上”。"},
+ {c:"阅读",lv:4,q:"选词填空（十五选十）第一步应该做什么？",o:["逐个读选项的中文意思","先给 15 个选项标注词性","直接读全文","先凭语感填"],a:1,t:"坑点：先标词性（n./v./adj./adv.）再根据空格前后的语法结构缩小范围，能把 15 选 10 变成 3 选 1。上来就背词义是体力陷阱。"},
+ {c:"阅读",lv:6,q:"阅读推断题里，哪种选项属于“过度推断”？",o:["原文直说的事实","原文事实 + 合理的一小步推理","原文只说 A 好，选项推出 A 是世界上最好的","原文没有提到的内容"],a:2,t:"坑点：推断题只允许“一小步”。把“更好”推成“最好”、把“有些人”推成“所有人”，都是出题人埋的滑坡雷。"},
+ {c:"翻译",lv:4,q:"四级翻译写“火车票很难买”，哪种译法是踩雷的？",o:["Train tickets are hard to buy.","It is difficult to buy train tickets.","Train tickets are very difficult to be bought.","Buying train tickets is difficult."],a:2,t:"坑点：buy 是及物动词，hard 后接不定式不能用被动——“difficult to be bought” 是经典中式语法雷。A/B/D 都是地道写法。"},
+ {c:"翻译",lv:4,q:"翻译“中国经济发展迅速”这类句子，最容易被扣分的动作是？",o:["用词太简单","时态处理：全程用一般过去时","句子太短","没有倒装"],a:1,t:"坑点：翻译考的是准确不是华丽。“经济发展迅速”描述的是常态，用一般现在时；别看到“了/过”就机械套过去时。"},
+ {c:"翻译",lv:6,q:"六级翻译“自古以来，中国人就有喝茶的习惯”，后半句最稳妥的处理是？",o:["Chinese people had the habit of drinking tea.","Chinese people have had the habit of drinking tea.","Chinese people have the habit of drinking tea since ancient times.","Chinese people were used to drinking tea."],a:1,t:"坑点：“自古以来……就有”要接现在完成时——影响延续到今天。have the habit 单用丢掉了时间跨度，had 更是把茶历史说断了。"},
+ {c:"翻译",lv:4,q:"翻译“三亿人”，哪种写法是对的？",o:["three hundred millions","three billion","three hundred million","three millions hundred"],a:2,t:"坑点：hundred / million / billion 前有具体数字时不加 s——“three hundred millions” 是最高频的数字雷。先数好零再下笔。"},
+ {c:"翻译",lv:6,q:"“一带一路”的标准官方译法是？",o:["One Belt One Road（首字母大写即可）","the Belt and Road Initiative","the Road and Belt","Belt-Road Policy"],a:1,t:"坑点：文化专有名词（一带一路、孔子学院、四大发明）每年都是翻译重灾区，考前把官方译法过一遍，考场上现编必丢分。"},
+ {c:"写作",lv:4,q:"四级作文题目要求 “describe, explain, give your opinion” 三件事，最危险的做法是？",o:["每部分都写到","只顾着写自己背过的模板，漏掉题目要求的某一部分","写长一点","多用高级词汇"],a:1,t:"坑点：作文最大的雷不是词汇量，是漏答任务。题目要求 describe + explain + opinion，缺一块直接掉档扣分。审题划出所有动词。"},
+ {c:"写作",lv:4,q:"下列哪个开头属于考官看腻了的“套话雷”？",o:["With the development of society, everything has changed a lot.","Nowadays, more and more people pay attention to healthy eating.","When it comes to online learning, opinions vary.","A recent survey shows that…"],a:0,t:"坑点：“With the development of society” 被写烂到考官条件反射扣印象分。开头要具体到题目话题本身，而不是万能社会背景。"},
+ {c:"写作",lv:4,q:"下面四个句子里，只有一句没踩“主谓一致”的雷，是哪句？",o:["Each of the applicants have submitted the form.","Neither of the two plans are feasible.","Every one of the students were present.","Each of the applicants has submitted the form."],a:3,t:"坑点：each / neither / every one of + 复数名词，谓语一律用单数——has、is、was。这三个开头是作文和语填里的连环雷，阅卷时一眼就能扫出来。"},
+ {c:"写作",lv:4,q:"作文里最不该出现的问题是？",o:["用了 first / second / finally","大面积涂改、字迹潦草","用了 in addition","观点分两段写"],a:1,t:"坑点：卷面是隐形分数。涂改团和蜘蛛字让考官第一印象掉档；连接词用得朴素没关系，整洁清晰才保命。"},
+ {c:"词汇",lv:4,q:"He is ___ to the new environment quickly. 该填哪个？",o:["adopt","adapt","adept","adepted"],a:1,t:"坑点：adapt（适应）/ adopt（采纳收养）/ adept（熟练的）三胞胎每年坑一片人。口诀：两个 a 的是“采纳”，加 to 的是“适应”。"},
+ {c:"词汇",lv:4,q:"国外标牌上的 “Rest Room”，指的是？",o:["休息室","厕所","更衣室","卧室"],a:1,t:"坑点：restroom = 公共厕所，不是休息室！同类陷阱还有 busboy（餐馆勤杂工，不是售票员）、eleventh hour（最后关头，不是十一点）。"},
+ {c:"词汇",lv:6,q:"“The number of international students ___ increasing.” 空格该填？",o:["are","is","were","have been"],a:1,t:"坑点：the number of + 复数名词 = “……的数量”，谓语用单数；a number of 才是“许多”，谓语用复数。这对孪生结构是六级语法雷常客。"},
+ {c:"词汇",lv:4,q:"哪个搭配里的冠词用对了？",o:["an European country","a European country","an one-way street","a honest man"],a:1,t:"坑点：冠词看读音不看字母——European 读 /j/ 开头所以用 a；honest 的 h 不发音所以用 an。按拼写选冠词就是雷。"},
+ {c:"词汇",lv:6,q:"comprehensive 和 comprehensible 的区别是？",o:["同义词，可互换","comprehensive=综合的、全面的；comprehensible=可理解的","comprehensible=综合的","都是“理解”的意思"],a:1,t:"坑点：-able 结尾不一定是“能被……的”套在原词上。comprehensive review 是“全面复习”，不是“可以理解的复习”——形近词要整体记，不能拆。"},
+ {c:"策略",lv:4,q:"四六级考试的正确整体策略是？",o:["按试卷顺序做，一题不落","先易后难：先做有把握的部分，卡住的题标记后跳过","全部留到最后蒙","只做阅读和听力"],a:1,t:"坑点：考试是分数最大化游戏，不是顺序执行任务。一道卡壳的选词填空耗掉 5 分钟，等于放弃后面 3 道仔细阅读。"},
+ {c:"策略",lv:4,q:"听力播放前的读题时间，最值得用来做什么？",o:["闭目养神","快速浏览选项、预判问题和场景","检查耳机","看窗外"],a:1,t:"坑点：读题时间 = 白送的抢跑。扫选项能预测考点（看到 price/distance 就知道要抓数字），放音后你就不是“听懂”而是“验证”。"},
+ {c:"策略",lv:6,q:"六级考试时间分配，哪种最容易翻车？",o:["写作 30 分钟 + 听力 25 分钟按部就班","阅读留在最后半小时内做完","听力结束立刻收答题卡，写作文前先涂好卡","控制节奏，留 5 分钟检查填涂"],a:1,t:"坑点：听力一结束立即收答题卡1！听力必须边听边涂，不存在“最后统一涂”。把阅读全押在最后是结构性翻车。"},
+ {c:"策略",lv:4,q:"翻译遇到不会的词（比如“四合院”），最优处理是？",o:["空着不写","用简单英文绕着解释：a traditional Chinese house with rooms around a courtyard","直接写拼音 siheyuan","写成中文"],a:1,t:"坑点：翻译按点给分，空着一个词=丢一整个信息点。绕译（paraphrase）是官方认可的策略——说得笨一点，也比空白强。"},
+ {c:"词汇",lv:6,q:"“successor” 和 “success” 只差几个字母，successor 意思是？",o:["成功","继任者、接班人","连续","成功人士"],a:1,t:"坑点：形近词家族是六级阅读的地雷区：success（成功）/ successor（继任者）/ succession（连续）。阅读里认错一个词，整段理解全偏。"},
+ {c:"听力",lv:6,q:"六级听力涉及英音美音混杂、语速更快，最有效的备考动作是？",o:["只用中文资料练","平时用真题原文听写 + 1.2 倍速泛听适应","只背单词","考试时集中精神就行"],a:1,t:"坑点：六级听力的难度跳档主要在语速和口音。用四级速度练六级考试 = 赛前用慢跑练百米冲刺。听写 + 倍速是性价比最高的脱敏训练。"}
+];
+
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var quiz=[],idx=0,score=0,mine=0;
+var app=document.getElementById("app");
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+
+function start(){
+  quiz=shuffle(BANK.slice()).slice(0,15);
+  quiz.forEach(function(q){
+    var order=shuffle([0,1,2,3]);
+    q.mo=order.map(function(i){return q.o[i];});
+    q.ma=order.indexOf(q.a);
+  });
+  idx=0;score=0;mine=0;
+  render();
+}
+
+function render(){
+  if(idx>=15){renderEnd();return;}
+  var q=quiz[idx];
+  var html='<div class="card"><div class="chips">'+
+    '<span class="chip cat">'+esc(q.c)+'</span>'+
+    '<span class="chip '+(q.lv===6?'lv6':'')+'">'+(q.lv===6?'六级':'四级')+'难度</span>'+
+    '<span class="chip">雷区 '+(idx+1)+' / 15</span></div>'+
+    '<div class="bar"><i style="width:'+(idx/15*100)+'%"></i></div>'+
+    '<p class="qtext">'+esc(q.q)+'</p><div id="opts">';
+  for(var i=0;i<4;i++){
+    html+='<button class="opt" data-i="'+i+'"><span class="key">'+String.fromCharCode(65+i)+'</span>'+esc(q.mo[i])+'</button>';
+  }
+  html+='</div><div id="fb"></div></div>';
+  app.innerHTML=html;
+  var btns=app.querySelectorAll(".opt");
+  Array.prototype.forEach.call(btns,function(b){
+    b.onclick=function(){answer(parseInt(b.getAttribute("data-i"),10));};
+  });
+}
+
+function answer(pick){
+  var q=quiz[idx];
+  var btns=app.querySelectorAll(".opt");
+  for(var i=0;i<btns.length;i++){btns[i].disabled=true;}
+  btns[q.ma].classList.add("right");
+  var ok=(pick===q.ma);
+  if(ok){score++;}else{mine++;btns[pick].classList.add("wrong");}
+  var fb=document.getElementById("fb");
+  fb.innerHTML='<div class="tip"><b>'+(ok?"√ 躲过了这颗雷":"× 踩雷了！")+'</b>&nbsp;'+esc(q.t)+'</div>'+
+    '<div class="next-row"><button class="btn-next" id="nx">'+(idx===14?"查看排雷报告 →":"下一颗雷 →")+'</button></div>';
+  document.getElementById("nx").onclick=function(){idx++;render();};
+}
+
+function renderEnd(){
+  var tier,quote,color;
+  if(score>=13){tier="雷区专家";quote="出题老师看了你都得连夜改卷。转发这份测试，让你的对手也学学。";color="#4caf7d";}
+  else if(score>=10){tier="老江湖";quote="大部分雷你都能认出来，考前再把这局踩过的几颗雷过一遍就稳了。";color="#f5b400";}
+  else if(score>=7){tier="半只脚在坑里";quote="你踩的雷都是有名有姓的经典坑，逐条吃透上面的解析，提分立竿见影。";color="#f5820a";}
+  else{tier="雷区常驻嘉宾";quote="别慌，踩过的雷都是分。把这份解析收藏起来，考前来回看三遍。";color="#e05046";}
+  app.innerHTML='<div class="card result">'+
+    '<p class="mine-count">排雷报告 · 共踩 '+mine+' 颗雷</p>'+
+    '<p class="score" style="color:'+color+'">'+score+'<small> / 15</small></p>'+
+    '<p class="tier" style="color:'+color+'">'+tier+'</p>'+
+    '<p class="quote">'+quote+'</p>'+
+    '<div class="share">分享文案：我踩了 '+mine+' 颗雷（'+tier+'），<br>你的四六级能活着出考场吗？</div>'+
+    '<div class="btn-row"><button class="btn-main" id="again">再抽 15 题 · 换一套卷</button></div>'+
+    '</div>';
+  document.getElementById("again").onclick=start;
+}
+
+function renderStart(){
+  app.innerHTML='<div class="card hero">'+
+    '<p class="flag">WARNING · MINEFIELD AHEAD</p>'+
+    '<h1>四六级<span class="danger">排雷行动</span></h1>'+
+    '<p class="sub">听力烟雾弹、阅读滑坡选项、翻译中式英语、考场时间黑洞……<br>每道题都是考生真实踩过的坑。看看这局，你能活着躲过几颗？</p>'+
+    '<div class="meta"><span class="tag">30 题题库</span><span class="tag">随机抽 15 题</span><span class="tag dim">每局不重样</span></div>'+
+    '<button class="btn-main" id="go">进入雷区 →</button>'+
+    '</div>';
+  document.getElementById("go").onclick=start;
+}
+
+renderStart();
+</script>
+</body>
+</html>
